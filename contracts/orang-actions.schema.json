@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://orang.local/schemas/orang-actions-response.json",
+  "title": "OrangAgentTurnResponse",
+  "type": "object",
+  "required": ["schemaVersion", "assistantText", "actions"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "traceId": {
+      "type": "string"
+    },
+    "assistantText": {
+      "type": "string",
+      "description": "Short line for TTS (one or two sentences)."
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/action"
+      }
+    }
+  },
+  "$defs": {
+    "action": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "noop" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "path"],
+          "properties": {
+            "type": { "const": "open_path" },
+            "path": { "type": "string" },
+            "requires_confirmation": { "type": "boolean" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "appName"],
+          "properties": {
+            "type": { "const": "open_app" },
+            "appName": { "type": "string" },
+            "requires_confirmation": { "type": "boolean" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "seconds"],
+          "properties": {
+            "type": { "const": "set_timer" },
+            "seconds": { "type": "integer", "minimum": 1, "maximum": 86400 },
+            "label": { "type": "string" },
+            "requires_confirmation": { "type": "boolean" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "message"],
+          "properties": {
+            "type": { "const": "ask_confirm" },
+            "message": { "type": "string" }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+.agents/
+
+.DS_Store
+*.xcuserstate
+xcuserdata/
+.build/
+.swiftpm/
+node_modules/
+dist/
+.env
+.env.local
+packages/orang-agent/.eliza/
+*.db
+*.sqlite

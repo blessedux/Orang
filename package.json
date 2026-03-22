@@ -1,0 +1,13 @@
+{
+  "name": "orang-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "agent:dev": "npm run dev -w @orang/agent",
+    "agent:build": "npm run build -w @orang/agent",
+    "agent:start": "npm run start -w @orang/agent",
+    "agent:smoke": "bash scripts/smoke-agent.sh"
+  }
+}
